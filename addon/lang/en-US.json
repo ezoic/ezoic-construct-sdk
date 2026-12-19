@@ -1,0 +1,198 @@
+{
+  "languageTag": "en-US",
+  "text": {
+    "plugins": {
+      "ezoic_gamesdk": {
+        "name": "Ezoic Game SDK",
+        "description": "Thin game ad hooks for the shared Ezoic Game SDK.",
+        "help-url": "https://github.com/Ezoic/ezoic-construct-sdk",
+        "properties": {},
+        "aceCategories": {
+          "game": "Game ads"
+        },
+        "conditions": {
+          "on-ready": {
+            "list-name": "On ready",
+            "display-text": "On ready",
+            "description": "On ready."
+          },
+          "on-ad-started": {
+            "list-name": "On ad started",
+            "display-text": "On ad started",
+            "description": "On ad started."
+          },
+          "on-ad-finished": {
+            "list-name": "On ad finished",
+            "display-text": "On ad finished",
+            "description": "On ad finished."
+          },
+          "on-reward-confirmed": {
+            "list-name": "On reward confirmed",
+            "display-text": "On reward confirmed",
+            "description": "On reward confirmed."
+          },
+          "on-error": {
+            "list-name": "On error",
+            "display-text": "On error",
+            "description": "On error."
+          },
+          "on-action-finished": {
+            "list-name": "On banner or gameplay action finished",
+            "display-text": "On banner or gameplay action finished",
+            "description": "On banner or gameplay action finished."
+          },
+          "is-ready": {
+            "list-name": "Is ready",
+            "display-text": "Is ready",
+            "description": "Is ready."
+          },
+          "is-busy": {
+            "list-name": "Is busy",
+            "display-text": "Is busy",
+            "description": "Is busy."
+          },
+          "is-ad-active": {
+            "list-name": "Is ad active",
+            "display-text": "Is ad active",
+            "description": "Is ad active."
+          },
+          "was-successful": {
+            "list-name": "Last ad succeeded",
+            "display-text": "Last ad succeeded",
+            "description": "Last ad succeeded."
+          },
+          "was-rewarded": {
+            "list-name": "Last reward confirmed",
+            "display-text": "Last reward confirmed",
+            "description": "Last reward confirmed."
+          }
+        },
+        "actions": {
+          "initialize": {
+            "list-name": "Initialize",
+            "display-text": "Initialize in {0} mode",
+            "description": "Initialize in selected mode.",
+            "params": {
+              "mode": {
+                "name": "mode",
+                "desc": "The mode for this request.",
+                "items": {
+                  "live": "live",
+                  "test": "test"
+                }
+              }
+            }
+          },
+          "commercial-break": {
+            "list-name": "Commercial Break",
+            "display-text": "Request commercial break ({0}, {1})",
+            "description": "Request commercial break (selected, selected).",
+            "params": {
+              "position": {
+                "name": "position",
+                "desc": "The position for this request.",
+                "items": {
+                  "midgame": "midgame",
+                  "preroll": "preroll"
+                }
+              },
+              "format": {
+                "name": "format",
+                "desc": "The format for this request.",
+                "items": {
+                  "auto": "auto",
+                  "display": "display",
+                  "video": "video"
+                }
+              }
+            }
+          },
+          "rewarded-break": {
+            "list-name": "Rewarded Break",
+            "display-text": "Request rewarded break {0}",
+            "description": "Request rewarded break selected.",
+            "params": {
+              "reward-name": {
+                "name": "reward-name",
+                "desc": "The reward-name for this request."
+              }
+            }
+          },
+          "show-banner": {
+            "list-name": "Show Banner",
+            "display-text": "Show banner {0} × {1} at {2}",
+            "description": "Show banner selected × selected at selected.",
+            "params": {
+              "width": {
+                "name": "width",
+                "desc": "The width for this request."
+              },
+              "height": {
+                "name": "height",
+                "desc": "The height for this request."
+              },
+              "anchor": {
+                "name": "anchor",
+                "desc": "The anchor for this request.",
+                "items": {
+                  "bottom": "bottom",
+                  "top": "top"
+                }
+              }
+            }
+          },
+          "hide-banner": {
+            "list-name": "Hide Banner",
+            "display-text": "Hide banner",
+            "description": "Hide banner.",
+            "params": {}
+          },
+          "gameplay-start": {
+            "list-name": "Gameplay Start",
+            "display-text": "Signal gameplay start",
+            "description": "Signal gameplay start.",
+            "params": {}
+          },
+          "gameplay-stop": {
+            "list-name": "Gameplay Stop",
+            "display-text": "Signal gameplay stop",
+            "description": "Signal gameplay stop.",
+            "params": {}
+          },
+          "cancel-scene": {
+            "list-name": "Cancel Scene",
+            "display-text": "End scene ad hooks",
+            "description": "End scene ad hooks.",
+            "params": {}
+          }
+        },
+        "expressions": {
+          "result-json": {
+            "translated-name": "ResultJSON",
+            "description": "JSON for the last completed ad."
+          },
+          "error": {
+            "translated-name": "Error",
+            "description": "The last error message."
+          },
+          "mode": {
+            "translated-name": "Mode",
+            "description": "The confirmed SDK mode."
+          },
+          "request-id": {
+            "translated-name": "RequestID",
+            "description": "The current or last ad request number."
+          },
+          "success": {
+            "translated-name": "Success",
+            "description": "1 only when the last ad returned success true."
+          },
+          "rewarded": {
+            "translated-name": "Rewarded",
+            "description": "1 only when success and rewarded were both true."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "game": {
+    "conditions": [
+      {
+        "id": "on-ready",
+        "scriptName": "OnReady",
+        "isTrigger": true
+      },
+      {
+        "id": "on-ad-started",
+        "scriptName": "OnAdStarted",
+        "isTrigger": true
+      },
+      {
+        "id": "on-ad-finished",
+        "scriptName": "OnAdFinished",
+        "isTrigger": true
+      },
+      {
+        "id": "on-reward-confirmed",
+        "scriptName": "OnRewardConfirmed",
+        "isTrigger": true
+      },
+      {
+        "id": "on-error",
+        "scriptName": "OnError",
+        "isTrigger": true
+      },
+      {
+        "id": "on-action-finished",
+        "scriptName": "OnActionFinished",
+        "isTrigger": true
+      },
+      {
+        "id": "is-ready",
+        "scriptName": "IsReady"
+      },
+      {
+        "id": "is-busy",
+        "scriptName": "IsBusy"
+      },
+      {
+        "id": "is-ad-active",
+        "scriptName": "IsAdActive"
+      },
+      {
+        "id": "was-successful",
+        "scriptName": "WasSuccessful"
+      },
+      {
+        "id": "was-rewarded",
+        "scriptName": "WasRewarded"
+      }
+    ],
+    "actions": [
+      {
+        "id": "initialize",
+        "scriptName": "Initialize",
+        "params": [
+          {
+            "id": "mode",
+            "type": "combo",
+            "items": [
+              "live",
+              "test"
+            ],
+            "initialValue": "live"
+          }
+        ],
+        "isAsync": true
+      },
+      {
+        "id": "commercial-break",
+        "scriptName": "CommercialBreak",
+        "params": [
+          {
+            "id": "position",
+            "type": "combo",
+            "items": [
+              "midgame",
+              "preroll"
+            ],
+            "initialValue": "midgame"
+          },
+          {
+            "id": "format",
+            "type": "combo",
+            "items": [
+              "auto",
+              "display",
+              "video"
+            ],
+            "initialValue": "auto"
+          }
+        ],
+        "isAsync": true
+      },
+      {
+        "id": "rewarded-break",
+        "scriptName": "RewardedBreak",
+        "params": [
+          {
+            "id": "reward-name",
+            "type": "string",
+            "initialValue": "\"extra-life\""
+          }
+        ],
+        "isAsync": true
+      },
+      {
+        "id": "show-banner",
+        "scriptName": "ShowBanner",
+        "params": [
+          {
+            "id": "width",
+            "type": "number",
+            "initialValue": "320"
+          },
+          {
+            "id": "height",
+            "type": "number",
+            "initialValue": "50"
+          },
+          {
+            "id": "anchor",
+            "type": "combo",
+            "items": [
+              "bottom",
+              "top"
+            ],
+            "initialValue": "bottom"
+          }
+        ],
+        "isAsync": true
+      },
+      {
+        "id": "hide-banner",
+        "scriptName": "HideBanner",
+        "params": [],
+        "isAsync": true
+      },
+      {
+        "id": "gameplay-start",
+        "scriptName": "GameplayStart",
+        "params": [],
+        "isAsync": true
+      },
+      {
+        "id": "gameplay-stop",
+        "scriptName": "GameplayStop",
+        "params": [],
+        "isAsync": true
+      },
+      {
+        "id": "cancel-scene",
+        "scriptName": "CancelScene",
+        "params": []
+      }
+    ],
+    "expressions": [
+      {
+        "id": "result-json",
+        "expressionName": "ResultJSON",
+        "returnType": "string"
+      },
+      {
+        "id": "error",
+        "expressionName": "Error",
+        "returnType": "string"
+      },
+      {
+        "id": "mode",
+        "expressionName": "Mode",
+        "returnType": "string"
+      },
+      {
+        "id": "request-id",
+        "expressionName": "RequestID",
+        "returnType": "number"
+      },
+      {
+        "id": "success",
+        "expressionName": "Success",
+        "returnType": "number"
+      },
+      {
+        "id": "rewarded",
+        "expressionName": "Rewarded",
+        "returnType": "number"
+      }
+    ]
+  }
+}

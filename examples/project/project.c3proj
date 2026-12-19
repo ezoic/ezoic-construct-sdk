@@ -1,0 +1,212 @@
+{
+  "projectFormatVersion": 1,
+  "savedWithRelease": 41000,
+  "name": "Ezoic Game SDK sample",
+  "runtime": "c3",
+  "useWorker": "no",
+  "bundleAddons": false,
+  "usedAddons": [
+    {
+      "type": "plugin",
+      "id": "Text",
+      "name": "Text",
+      "author": "Scirra",
+      "bundled": false
+    },
+    {
+      "type": "plugin",
+      "id": "Ezoic_GameSDK",
+      "name": "Ezoic Game SDK",
+      "author": "Ezoic",
+      "bundled": false,
+      "version": "1.0.0.0",
+      "sdkVersion": 2
+    }
+  ],
+  "uniqueId": "ezoicgamesdksample1",
+  "objectTypes": {
+    "items": [
+      "Text",
+      "EzoicGameSDK"
+    ],
+    "subfolders": []
+  },
+  "autosaveData": null,
+  "containers": [],
+  "families": {
+    "items": [],
+    "subfolders": []
+  },
+  "layouts": {
+    "items": [
+      "Layout 1"
+    ],
+    "subfolders": []
+  },
+  "eventSheets": {
+    "items": [
+      "Event sheet 1"
+    ],
+    "subfolders": []
+  },
+  "rootFileFolders": {
+    "script": {
+      "items": [
+        {
+          "name": "main.js",
+          "type": "application/javascript",
+          "sid": 100001,
+          "script-info": {
+            "purpose": "main"
+          }
+        }
+      ],
+      "subfolders": []
+    },
+    "sound": {
+      "items": [],
+      "subfolders": []
+    },
+    "music": {
+      "items": [],
+      "subfolders": []
+    },
+    "video": {
+      "items": [],
+      "subfolders": []
+    },
+    "font": {
+      "items": [],
+      "subfolders": []
+    },
+    "icon": {
+      "items": [
+        {
+          "name": "icon-16.png",
+          "type": "image/png",
+          "sid": 631235341545730,
+          "icon-info": {
+            "purpose": "app-icon"
+          }
+        },
+        {
+          "name": "loading-logo.png",
+          "type": "image/png",
+          "sid": 789933344807115,
+          "icon-info": {
+            "purpose": "loading-logo"
+          }
+        },
+        {
+          "name": "icon-32.png",
+          "type": "image/png",
+          "sid": 847310875243297,
+          "icon-info": {
+            "purpose": "app-icon"
+          }
+        },
+        {
+          "name": "icon-64.png",
+          "type": "image/png",
+          "sid": 887737380004775,
+          "icon-info": {
+            "purpose": "app-icon"
+          }
+        },
+        {
+          "name": "icon-128.png",
+          "type": "image/png",
+          "sid": 325377806593205,
+          "icon-info": {
+            "purpose": "app-icon"
+          }
+        },
+        {
+          "name": "icon-256.png",
+          "type": "image/png",
+          "sid": 501060281537986,
+          "icon-info": {
+            "purpose": "app-icon"
+          }
+        },
+        {
+          "name": "icon-512.png",
+          "type": "image/png",
+          "sid": 387072299689839,
+          "icon-info": {
+            "purpose": "app-icon"
+          }
+        }
+      ],
+      "subfolders": []
+    },
+    "general": {
+      "items": [],
+      "subfolders": []
+    }
+  },
+  "timelines": {
+    "items": [],
+    "subfolders": []
+  },
+  "flowcharts": {
+    "items": [],
+    "subfolders": []
+  },
+  "properties": {
+    "description": "Explicit test/live ads with owned state restoration.",
+    "version": "1.0.0.0",
+    "author": "Ezoic",
+    "authorEmail": "",
+    "authorWebsite": "",
+    "appId": "com.ezoic.gamesdk.constructsample",
+    "pixelRounding": false,
+    "zAxisScale": "normalized",
+    "fov": 0.7853981633974483,
+    "useLoaderLayout": false,
+    "fullscreenMode": "letterbox-scale",
+    "fullscreenQuality": "high",
+    "viewportFit": "auto",
+    "backgroundColor": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "splashColor": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "useThemeColor": false,
+    "themeColor": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "orientations": "landscape",
+    "webgpu": "auto",
+    "gpuPreference": "high-performance",
+    "scriptsType": "module",
+    "framerateMode": "vsync",
+    "sampling": "trilinear",
+    "downscaling": "medium",
+    "renderingMode": "auto",
+    "anisotropicFiltering": "auto",
+    "zNear": 1,
+    "zFar": 10000,
+    "maxSpriteSheetSize": 2048,
+    "loaderStyle": "splash",
+    "preloadSounds": true,
+    "cordovaiOSScheme": "app",
+    "cordovaAndroidScheme": "https",
+    "autoReloadScriptsOnPreview": false,
+    "exportFileStructure": "folders",
+    "uidAllocationMode": "increment"
+  },
+  "viewportWidth": 854,
+  "viewportHeight": 480,
+  "firstLayout": null
+}

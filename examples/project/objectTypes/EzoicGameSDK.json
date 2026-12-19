@@ -1,0 +1,12 @@
+{
+  "name": "EzoicGameSDK",
+  "plugin-id": "Ezoic_GameSDK",
+  "sid": 251226700287263,
+  "singleglobal-inst": {
+    "type": "EzoicGameSDK",
+    "properties": {},
+    "uid": 4,
+    "sid": 988354861782278,
+    "tags": ""
+  }
+}

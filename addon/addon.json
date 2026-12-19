@@ -1,0 +1,36 @@
+{
+  "is-c3-addon": true,
+  "sdk-version": 2,
+  "min-construct-version": "r401",
+  "supports-worker-mode": false,
+  "type": "plugin",
+  "name": "Ezoic Game SDK",
+  "id": "Ezoic_GameSDK",
+  "version": "1.0.0.0",
+  "author": "Ezoic",
+  "website": "https://github.com/Ezoic/ezoic-construct-sdk",
+  "documentation": "https://github.com/Ezoic/ezoic-construct-sdk#readme",
+  "description": "Explicit live/test game ads using the shared Ezoic Game SDK.",
+  "editor-scripts": [
+    "plugin.js",
+    "type.js",
+    "instance.js"
+  ],
+  "file-list": [
+    "LICENSE",
+    "addon.json",
+    "aces.json",
+    "plugin.js",
+    "type.js",
+    "instance.js",
+    "icon.svg",
+    "lang/en-US.json",
+    "c3runtime/main.js",
+    "c3runtime/plugin.js",
+    "c3runtime/type.js",
+    "c3runtime/instance.js",
+    "c3runtime/conditions.js",
+    "c3runtime/actions.js",
+    "c3runtime/expressions.js"
+  ]
+}
