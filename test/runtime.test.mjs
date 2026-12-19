@@ -23,6 +23,7 @@ function core() {
     const called = Promise.withResolvers();
     const sdk = {
         version: 1,
+        ready: true,
         destroy() {},
         mode: "live",
         async init({ mode }) { sdk.mode = mode; return { mode, simulated: mode === "test", environment: mode === "test" ? "local" : "ezoic" }; },
@@ -274,6 +275,116 @@ test("scene disposal before init settles cannot emit readiness", async () => {
     wait.resolve({ mode: "live", environment: "ezoic" });
     assert.equal((await promise).success, false);
     assert.deepEqual(events, []);
+});
+
+test("generated plugin accepts host init after 15 seconds and before 20 seconds", async t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] });
+    const sdk = core().sdk;
+    const started = Promise.withResolvers();
+    sdk.init = () => {
+        started.resolve();
+        return new Promise(resolve => setTimeout(() => resolve({
+            mode: "live", environment: "ezoic", simulated: false
+        }), 19000));
+    };
+    globalThis.window = { EzGameSDK: sdk };
+    currentRuntime = { layout: new EventTarget() };
+    const instance = new Instance();
+    t.after(() => instance._release());
+    const pending = Acts.Initialize.call(instance, 0);
+    await started.promise;
+    t.mock.timers.tick(19000);
+    assert.deepEqual(await pending, { success: true, mode: "live" });
+    assert.equal(instance.isReady, true);
+    assert.deepEqual(instance.events, ["OnReady"]);
+});
+
+test("resolved missing-host failure at 20 seconds blocks readiness and ad requests", async t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] });
+    const sdk = core().sdk;
+    const started = Promise.withResolvers();
+    sdk.init = () => {
+        started.resolve();
+        sdk.ready = false;
+        return new Promise(resolve => setTimeout(() => resolve({
+            environment: "unavailable", mode: "live", simulated: false,
+            error: "noParent", message: "No game host responded"
+        }), 20000));
+    };
+    const events = [];
+    const bridge = new GameBridge(() => sdk, name => events.push(name));
+    t.after(() => bridge.dispose());
+    const pending = bridge.initialize("live");
+    await started.promise;
+    t.mock.timers.tick(20000);
+    assert.deepEqual(await pending, {
+        success: false, rewarded: false, error: "noParent", message: "No game host responded"
+    });
+    assert.equal(bridge.ready, false);
+    assert.deepEqual(events, ["OnError"]);
+    assert.equal((await bridge.request("rewarded")).error, "notReady");
+});
+
+for (const ready of [false, undefined]) test("init without core readiness fails; ready=" + ready, async () => {
+    const sdk = core().sdk;
+    sdk.ready = ready;
+    const events = [];
+    const bridge = new GameBridge(() => sdk, name => events.push(name));
+    assert.equal((await bridge.initialize("live")).error, "initFailed");
+    assert.equal(bridge.ready, false);
+    assert.deepEqual(events, ["OnError"]);
+    assert.equal((await bridge.request("rewarded")).error, "notReady");
+    bridge.dispose();
+});
+
+test("init deadline rejects a stuck core and suppresses late readiness", async t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] });
+    const sdk = core().sdk;
+    const started = Promise.withResolvers();
+    const reply = Promise.withResolvers();
+    sdk.init = () => { started.resolve(); return reply.promise; };
+    const events = [];
+    const bridge = new GameBridge(() => sdk, name => events.push(name));
+    t.after(() => bridge.dispose());
+    const pending = bridge.initialize("live");
+    await started.promise;
+    t.mock.timers.tick(25000);
+    const result = await pending;
+    assert.equal(result.error, "initFailed");
+    assert.equal(result.message, "SDK operation timed out.");
+    reply.resolve({ mode: "live", environment: "ezoic", simulated: false });
+    await reply.promise;
+    assert.equal(bridge.ready, false);
+    assert.deepEqual(events, ["OnError"]);
+});
+
+test("explicit short init deadline still bounds a stuck core", async t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] });
+    const sdk = core().sdk;
+    const started = Promise.withResolvers();
+    sdk.init = () => { started.resolve(); return new Promise(() => {}); };
+    const bridge = new GameBridge(() => sdk, () => {}, { initTimeout: 10 });
+    t.after(() => bridge.dispose());
+    const pending = bridge.initialize("live");
+    await started.promise;
+    t.mock.timers.tick(10);
+    assert.equal((await pending).error, "initFailed");
+    assert.equal(bridge.ready, false);
+});
+
+test("banner actions retain their 15 second deadline", async t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] });
+    const f = await fixture();
+    t.after(() => f.instance._release());
+    const started = Promise.withResolvers();
+    f.sdk.showBanner = () => { started.resolve(); return new Promise(() => {}); };
+    const pending = f.instance.showBanner();
+    await started.promise;
+    t.mock.timers.tick(15000);
+    const result = await pending;
+    assert.equal(result.success, false);
+    assert.equal(result.message, "SDK operation timed out.");
+    assert.deepEqual(f.instance.events, ["OnReady", "OnError", "OnActionFinished"]);
 });
 
 test("scene cleanup drops hooks before a new scene binds", async () => {

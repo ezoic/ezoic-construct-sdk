@@ -115,9 +115,10 @@ Scripts can call `initialize(mode)`, `commercialBreak(position, format)`,
 No call destroys the shared global SDK. Scene cancellation detaches callbacks
 and restores owned game state; it does not claim to close an ad owned by the host.
 
-Init is bounded to 15 seconds. Requests that never start are bounded to 190
-seconds. Once an ad starts, the wrapper clears its start deadline and waits
-for the core's terminal result. No wrapper timer resumes a visible ad.
+Init is bounded to 25 seconds, allowing the core's 20-second host handshake
+to finish. Banner and gameplay actions remain bounded to 15 seconds.
+Requests that never start are bounded to 190 seconds. Once an ad starts, the
+wrapper clears its start deadline and waits for the core's terminal result. No wrapper timer resumes a visible ad.
 A release/scene change invalidates late starts and rewards.
 
 ## Native sample

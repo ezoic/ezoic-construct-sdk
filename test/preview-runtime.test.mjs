@@ -21,7 +21,7 @@ test("standard preview module set runs without separate helper resources", async
             _release() {}
         };
         globalThis.window = { EzGameSDK: {
-            mode: "live", destroy() {},
+            mode: "live", ready: true, destroy() {},
             async init({ mode }) { this.mode = mode; return { mode, environment: "local", simulated: true }; },
             async commercialBreak({ onStart }) { onStart(); return { success: true }; },
             async rewardedBreak({ onStart }) { onStart(); return { success: true, rewarded: true }; }

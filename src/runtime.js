@@ -3,10 +3,11 @@ import { requireCore, validateMode, verifyMode } from "./core-contract.js";
 const failure = (error, message = "") => ({ success: false, rewarded: false, error, message });
 
 export class GameBridge {
-    constructor(getSDK, emit, { initTimeout = 15000, breakTimeout = 190000 } = {}) {
+    constructor(getSDK, emit, { initTimeout = 25000, actionTimeout = 15000, breakTimeout = 190000 } = {}) {
         this.getSDK = getSDK;
         this.emit = emit;
         this.initTimeout = initTimeout;
+        this.actionTimeout = actionTimeout;
         this.breakTimeout = breakTimeout;
         this.ready = false;
         this.busy = false;
@@ -51,7 +52,10 @@ export class GameBridge {
             this.sdk = requireCore(this.getSDK());
             const info = await this.wait(op, () => this.sdk.init({ mode }));
             if (this.operation !== op) return failure("disposed");
-            if (info?.success === false) throw new Error(info.message || info.error || "SDK init failed.");
+            if (info?.success === false || info?.environment === "unavailable" || this.sdk.ready !== true) {
+                this.end(op);
+                return this.reject(info?.error || "initFailed", info?.message || info?.error || "SDK is not ready.");
+            }
             verifyMode(this.sdk, info, mode);
             this.ready = true;
             this.mode = mode;
@@ -70,7 +74,7 @@ export class GameBridge {
         if (this.disposed) return failure("disposed");
         if (!this.ready) return this.reject("notReady", "Initialize the Game SDK first.");
         if (this.operation || this.busy) return this.reject("busy", "Another operation is pending.");
-        const op = this.begin(this.initTimeout);
+        const op = this.begin(this.actionTimeout);
         try {
             if (!["showBanner", "hideBanner", "gameplayStart", "gameplayStop"].includes(method) ||
                 typeof this.sdk[method] !== "function") throw new Error("SDK action is unavailable.");
